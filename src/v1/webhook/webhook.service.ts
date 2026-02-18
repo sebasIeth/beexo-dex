@@ -19,12 +19,17 @@ export class WebhookService {
     this.hooks.push({ url, routeId, secret });
   }
 
-  async dispatch(routeId: string, payload: Record<string, unknown>): Promise<void> {
+  async dispatch(
+    routeId: string,
+    payload: Record<string, unknown>,
+  ): Promise<void> {
     const matching = this.hooks.filter((h) => h.routeId === routeId);
 
     for (const hook of matching) {
       try {
-        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json',
+        };
         if (hook.secret) {
           headers['X-Webhook-Secret'] = hook.secret;
         }
